@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: order-service
+  namespace: foodexpress
+  labels:
+    app: order-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: order-service
+  template:
+    metadata:
+      labels:
+        app: order-service
+      annotations:
+        dapr.io/enabled: "true"
+        dapr.io/app-id: order-service
+        dapr.io/app-port: "8083"
+        dapr.io/enable-metrics: "true"
+    spec:
+      containers:
+        - name: order-service
+          image: foodexpress/order-service:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8083}
+          env:
+            - {name: DB_HOST, value: postgres}
+            - {name: DB_PORT, value: "5432"}
+            - {name: DB_NAME, value: foodexpress_orders}
+            - {name: DB_USER, valueFrom: {secretKeyRef: {name: foodexpress-secrets, key: POSTGRES_USER}}}
+            - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: foodexpress-secrets, key: POSTGRES_PASSWORD}}}
+            - {name: JWT_SECRET, valueFrom: {secretKeyRef: {name: foodexpress-secrets, key: JWT_SECRET}}}
+            - {name: DAPR_HTTP_PORT, value: "3500"}
+            - {name: JAVA_TOOL_OPTIONS, value: "-XX:MaxRAMPercentage=75"}
+          startupProbe:
+            httpGet: {path: /actuator/health/liveness, port: http}
+            periodSeconds: 5
+            failureThreshold: 40
+          readinessProbe:
+            httpGet: {path: /actuator/health/readiness, port: http}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /actuator/health/liveness, port: http}
+            periodSeconds: 20
+          resources:
+            requests: {cpu: 200m, memory: 384Mi}
+            limits: {memory: 768Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: order-service
+  namespace: foodexpress
+  labels:
+    app: order-service
+    monitoring: spring-actuator
+spec:
+  selector:
+    app: order-service
+  ports:
+    - {name: http, port: 8083, targetPort: http}

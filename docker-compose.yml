@@ -1,0 +1,146 @@
+name: foodexpress
+
+x-spring-env: &spring-env
+  DB_HOST: postgres
+  DB_PORT: "5432"
+  DB_USER: ${POSTGRES_USER}
+  DB_PASSWORD: ${POSTGRES_PASSWORD}
+  JWT_SECRET: ${JWT_SECRET}
+  DAPR_HTTP_PORT: "3500"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./infrastructure/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER}"]
+      interval: 5s
+      retries: 12
+
+  rabbitmq:
+    image: rabbitmq:3.13-management-alpine
+    ports: ["15672:15672"]
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      retries: 12
+      start_period: 20s
+
+  user-service:
+    build: ./user-service
+    environment:
+      <<: *spring-env
+      DB_NAME: foodexpress_users
+      SEED_USERS: "true"
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8081/actuator/health || exit 1"]
+      interval: 10s
+      retries: 12
+      start_period: 40s
+
+  restaurant-service:
+    build: ./restaurant-service
+    environment:
+      <<: *spring-env
+      DB_NAME: foodexpress_restaurants
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8082/actuator/health || exit 1"]
+      interval: 10s
+      retries: 12
+      start_period: 40s
+
+  order-service:
+    build: ./order-service
+    environment:
+      <<: *spring-env
+      DB_NAME: foodexpress_orders
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8083/actuator/health || exit 1"]
+      interval: 10s
+      retries: 12
+      start_period: 40s
+
+  delivery-service:
+    build: ./delivery-service
+    environment:
+      <<: *spring-env
+      DB_NAME: foodexpress_deliveries
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8084/actuator/health || exit 1"]
+      interval: 10s
+      retries: 12
+      start_period: 40s
+
+  # --- Sidecars Dapr (partagent le reseau du service associe => localhost:3500) ---
+  restaurant-dapr:
+    image: daprio/daprd:1.14.4
+    command: ["./daprd", "--app-id", "restaurant-service", "--app-port", "8082", "--dapr-http-port", "3500", "--resources-path", "/components"]
+    volumes: ["./infrastructure/dapr/components:/components:ro"]
+    network_mode: "service:restaurant-service"
+    depends_on:
+      restaurant-service: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+
+  order-dapr:
+    image: daprio/daprd:1.14.4
+    command: ["./daprd", "--app-id", "order-service", "--app-port", "8083", "--dapr-http-port", "3500", "--resources-path", "/components"]
+    volumes: ["./infrastructure/dapr/components:/components:ro"]
+    network_mode: "service:order-service"
+    depends_on:
+      order-service: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+
+  delivery-dapr:
+    image: daprio/daprd:1.14.4
+    command: ["./daprd", "--app-id", "delivery-service", "--app-port", "8084", "--dapr-http-port", "3500", "--resources-path", "/components"]
+    volumes: ["./infrastructure/dapr/components:/components:ro"]
+    network_mode: "service:delivery-service"
+    depends_on:
+      delivery-service: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+
+  api-gateway:
+    build: ./api-gateway
+    environment:
+      JWT_SECRET: ${JWT_SECRET}
+      CORS_ALLOWED_ORIGINS: http://localhost:3000
+      USER_SERVICE_URI: http://user-service:8081
+      RESTAURANT_SERVICE_URI: http://restaurant-service:8082
+      ORDER_SERVICE_URI: http://order-service:8083
+      DELIVERY_SERVICE_URI: http://delivery-service:8084
+    depends_on:
+      user-service: {condition: service_healthy}
+      restaurant-service: {condition: service_healthy}
+      order-service: {condition: service_healthy}
+      delivery-service: {condition: service_healthy}
+    ports: ["8080:8080"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8080/actuator/health || exit 1"]
+      interval: 10s
+      retries: 12
+      start_period: 40s
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8080
+    depends_on: [api-gateway]
+    ports: ["3000:80"]
+
+volumes:
+  postgres_data:

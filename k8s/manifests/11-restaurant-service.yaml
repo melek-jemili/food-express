@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: restaurant-service
+  namespace: foodexpress
+  labels:
+    app: restaurant-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: restaurant-service
+  template:
+    metadata:
+      labels:
+        app: restaurant-service
+      annotations:
+        dapr.io/enabled: "true"
+        dapr.io/app-id: restaurant-service
+        dapr.io/app-port: "8082"
+        dapr.io/enable-metrics: "true"
+    spec:
+      containers:
+        - name: restaurant-service
+          image: foodexpress/restaurant-service:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8082}
+          env:
+            - {name: DB_HOST, value: postgres}
+            - {name: DB_PORT, value: "5432"}
+            - {name: DB_NAME, value: foodexpress_restaurants}
+            - {name: DB_USER, valueFrom: {secretKeyRef: {name: foodexpress-secrets, key: POSTGRES_USER}}}
+            - {name: DB_PASSWORD, valueFrom: {secretKeyRef: {name: foodexpress-secrets, key: POSTGRES_PASSWORD}}}
+            - {name: JWT_SECRET, valueFrom: {secretKeyRef: {name: foodexpress-secrets, key: JWT_SECRET}}}
+            - {name: DAPR_HTTP_PORT, value: "3500"}
+            - {name: JAVA_TOOL_OPTIONS, value: "-XX:MaxRAMPercentage=75"}
+          startupProbe:
+            httpGet: {path: /actuator/health/liveness, port: http}
+            periodSeconds: 5
+            failureThreshold: 40
+          readinessProbe:
+            httpGet: {path: /actuator/health/readiness, port: http}
+            periodSeconds: 10
+          livenessProbe:
+            httpGet: {path: /actuator/health/liveness, port: http}
+            periodSeconds: 20
+          resources:
+            requests: {cpu: 200m, memory: 384Mi}
+            limits: {memory: 768Mi}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: restaurant-service
+  namespace: foodexpress
+  labels:
+    app: restaurant-service
+    monitoring: spring-actuator
+spec:
+  selector:
+    app: restaurant-service
+  ports:
+    - {name: http, port: 8082, targetPort: http}

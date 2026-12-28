@@ -1,0 +1,16 @@
+# Valeurs Helm pour prometheus-community/kube-prometheus-stack (Prometheus + Grafana + kube-state-metrics + node-exporter)
+grafana:
+  adminPassword: change-me
+  sidecar:
+    dashboards:
+      enabled: true
+      label: grafana_dashboard
+      labelValue: "1"
+      searchNamespace: ALL
+prometheus:
+  prometheusSpec:
+    retention: 7d
+    # Prendre en compte les ServiceMonitor / PodMonitor / PrometheusRule de tous les namespaces, sans label "release"
+    serviceMonitorSelectorNilUsesHelmValues: false
+    podMonitorSelectorNilUsesHelmValues: false
+    ruleSelectorNilUsesHelmValues: false

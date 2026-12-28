@@ -1,0 +1,46 @@
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: foodexpress-spring
+  namespace: foodexpress
+spec:
+  selector:
+    matchLabels:
+      monitoring: spring-actuator
+  namespaceSelector:
+    matchNames: [foodexpress]
+  endpoints:
+    - port: http
+      path: /actuator/prometheus
+      interval: 15s
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: foodexpress-rabbitmq
+  namespace: foodexpress
+spec:
+  selector:
+    matchLabels:
+      monitoring: rabbitmq
+  namespaceSelector:
+    matchNames: [foodexpress]
+  endpoints:
+    - port: metrics
+      interval: 30s
+---
+# Metriques des sidecars Dapr (port 9090)
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: foodexpress-dapr
+  namespace: foodexpress
+spec:
+  selector:
+    matchExpressions:
+      - {key: app, operator: In, values: [restaurant-service, order-service, delivery-service]}
+  namespaceSelector:
+    matchNames: [foodexpress]
+  podMetricsEndpoints:
+    - port: dapr-metrics
+      interval: 30s

@@ -1,0 +1,20 @@
+# Necessite Dapr installe dans le cluster (CRD Component). Le composant est lu par les sidecars du namespace.
+apiVersion: dapr.io/v1alpha1
+kind: Component
+metadata:
+  name: pubsub
+  namespace: foodexpress
+spec:
+  type: pubsub.rabbitmq
+  version: v1
+  metadata:
+    - name: connectionString
+      secretKeyRef:
+        name: rabbitmq-conn
+        key: connectionString
+    - name: durable
+      value: "true"
+    - name: deletedWhenUnused
+      value: "false"
+auth:
+  secretStore: kubernetes

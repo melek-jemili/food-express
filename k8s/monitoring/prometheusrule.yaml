@@ -1,0 +1,35 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: foodexpress-alerts
+  namespace: foodexpress
+spec:
+  groups:
+    - name: foodexpress
+      rules:
+        - alert: FoodExpressServiceDown
+          expr: up{namespace="foodexpress"} == 0
+          for: 2m
+          labels: {severity: critical}
+          annotations:
+            summary: "Cible {{ $labels.job }} injoignable depuis 2 minutes"
+        - alert: FoodExpressHighErrorRate
+          expr: |
+            sum by (application) (rate(http_server_requests_seconds_count{status=~"5..",uri!~"/actuator.*"}[5m]))
+              / sum by (application) (rate(http_server_requests_seconds_count{uri!~"/actuator.*"}[5m])) > 0.05
+          for: 5m
+          labels: {severity: warning}
+          annotations:
+            summary: "Plus de 5 % d'erreurs 5xx sur {{ $labels.application }}"
+        - alert: FoodExpressHighLatency
+          expr: |
+            histogram_quantile(0.95, sum by (le, application) (rate(http_server_requests_seconds_bucket{uri!~"/actuator.*"}[5m]))) > 1
+          for: 5m
+          labels: {severity: warning}
+          annotations:
+            summary: "Latence p95 superieure a 1 s sur {{ $labels.application }}"
+        - alert: FoodExpressPodRestarting
+          expr: increase(kube_pod_container_status_restarts_total{namespace="foodexpress"}[15m]) > 2
+          labels: {severity: warning}
+          annotations:
+            summary: "Le pod {{ $labels.pod }} redemarre en boucle"

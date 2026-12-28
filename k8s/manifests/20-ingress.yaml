@@ -1,0 +1,21 @@
+# Un seul hote : le navigateur appelle l'API sur la meme origine (pas de CORS).
+# Le frontend doit etre construit avec VITE_API_URL=http://foodexpress.local (fait par deploy.sh).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: foodexpress
+  namespace: foodexpress
+spec:
+  ingressClassName: nginx
+  rules:
+    - host: foodexpress.local
+      http:
+        paths:
+          - path: /api
+            pathType: Prefix
+            backend:
+              service: {name: api-gateway, port: {number: 8080}}
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: frontend, port: {number: 80}}

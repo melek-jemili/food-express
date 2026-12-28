@@ -1,0 +1,623 @@
+[
+  {
+    "name": "Hamburgasme",
+    "description": "Restaurant de burgers a Ariana",
+    "address": "Av. Mustapha Hjeij, Ariana",
+    "categories": [
+      {
+        "name": "Burgers",
+        "dishes": [
+          {
+            "name": "Psycho",
+            "description": "Burger signature de la maison",
+            "price": 27.5
+          },
+          {
+            "name": "Mushroom Burger",
+            "description": "Burger aux champignons",
+            "price": 23.5
+          },
+          {
+            "name": "Classic Cheese",
+            "description": "Steak, cheddar, salade, tomate, sauce maison",
+            "price": 16.9
+          },
+          {
+            "name": "Double Cheese",
+            "description": "Double steak, double cheddar, oignons caramelises",
+            "price": 21.9
+          },
+          {
+            "name": "Bacon Lover",
+            "description": "Steak, bacon croustillant, cheddar, sauce barbecue",
+            "price": 22.5
+          },
+          {
+            "name": "Crispy Chicken",
+            "description": "Poulet pane croustillant, salade, mayonnaise epicee",
+            "price": 17.5
+          },
+          {
+            "name": "Spicy Jalapeno",
+            "description": "Steak, jalapenos, pepper jack, sauce piquante",
+            "price": 21.0
+          },
+          {
+            "name": "Blue Burger",
+            "description": "Steak, fromage bleu, oignons rouges, roquette",
+            "price": 24.5
+          },
+          {
+            "name": "BBQ Smash",
+            "description": "Deux smash patties, cheddar, oignons frits, sauce BBQ fumee",
+            "price": 23.9
+          },
+          {
+            "name": "Veggie Burger",
+            "description": "Galette de legumes, avocat, tomate, sauce yaourt",
+            "price": 18.9
+          }
+        ]
+      },
+      {
+        "name": "Accompagnements",
+        "dishes": [
+          {
+            "name": "Frites maison",
+            "description": "Portion de frites",
+            "price": 6.0
+          },
+          {
+            "name": "Cheese Fries",
+            "description": "Frites, sauce fromagere",
+            "price": 8.5
+          },
+          {
+            "name": "Onion Rings",
+            "description": "Rondelles d'oignon panees",
+            "price": 7.5
+          },
+          {
+            "name": "Nuggets x6",
+            "description": "Six nuggets de poulet",
+            "price": 9.5
+          }
+        ]
+      },
+      {
+        "name": "Boissons",
+        "dishes": [
+          {
+            "name": "Coca-Cola (33 cl)",
+            "description": "Canette",
+            "price": 3.5
+          },
+          {
+            "name": "Boga Cidre (33 cl)",
+            "description": "Canette",
+            "price": 3.5
+          },
+          {
+            "name": "Limonade maison",
+            "description": "Citron frais et menthe",
+            "price": 6.0
+          },
+          {
+            "name": "Eau minerale 0,5 L",
+            "description": "Bouteille",
+            "price": 2.0
+          }
+        ]
+      }
+    ],
+    "note": "Psycho et Mushroom Burger : prix reels (Glovo). Le reste : donnees de test inventees."
+  },
+  {
+    "name": "Pitagore",
+    "description": "Cuisine mediterraneenne",
+    "address": "Tunis",
+    "categories": [
+      {
+        "name": "Entrees",
+        "dishes": [
+          {
+            "name": "Houmous",
+            "description": "Pois chiches, tahini, huile d'olive, pain pita",
+            "price": 12.0
+          },
+          {
+            "name": "Salade grecque",
+            "description": "Tomates, concombre, feta, olives, origan",
+            "price": 14.0
+          },
+          {
+            "name": "Falafels x5",
+            "description": "Falafels, sauce tahini",
+            "price": 13.0
+          },
+          {
+            "name": "Brik a l'oeuf",
+            "description": "Brik croustillant, oeuf, thon, harissa",
+            "price": 9.0
+          },
+          {
+            "name": "Soupe de lentilles",
+            "description": "Lentilles, cumin, croutons",
+            "price": 10.0
+          }
+        ]
+      },
+      {
+        "name": "Grillades",
+        "dishes": [
+          {
+            "name": "Brochettes de poulet",
+            "description": "Poulet marine, riz, salade",
+            "price": 27.0
+          },
+          {
+            "name": "Kefta grillee",
+            "description": "Boeuf et agneau hache, legumes grilles",
+            "price": 29.0
+          },
+          {
+            "name": "Souvlaki d'agneau",
+            "description": "Agneau, pita, tzatziki, frites",
+            "price": 32.0
+          },
+          {
+            "name": "Mixed grill",
+            "description": "Poulet, kefta, merguez, agneau, frites",
+            "price": 42.0
+          }
+        ]
+      },
+      {
+        "name": "Plats",
+        "dishes": [
+          {
+            "name": "Couscous au poisson",
+            "description": "Semoule, poisson du jour, legumes",
+            "price": 34.0
+          },
+          {
+            "name": "Moussaka",
+            "description": "Aubergines, viande hachee, bechamel",
+            "price": 28.0
+          },
+          {
+            "name": "Pates aux fruits de mer",
+            "description": "Crevettes, calamars, moules, sauce tomate",
+            "price": 33.0
+          },
+          {
+            "name": "Gyros poulet",
+            "description": "Poulet marine, pita, tzatziki, frites",
+            "price": 22.0
+          },
+          {
+            "name": "Assiette vegetarienne",
+            "description": "Falafels, houmous, taboule, legumes grilles",
+            "price": 24.0
+          }
+        ]
+      },
+      {
+        "name": "Desserts",
+        "dishes": [
+          {
+            "name": "Baklava",
+            "description": "Pate filo, noix, miel",
+            "price": 9.0
+          },
+          {
+            "name": "Yaourt grec au miel",
+            "description": "Yaourt, miel, noix",
+            "price": 8.0
+          },
+          {
+            "name": "Makroudh",
+            "description": "Semoule, dattes, miel",
+            "price": 7.0
+          }
+        ]
+      },
+      {
+        "name": "Boissons",
+        "dishes": [
+          {
+            "name": "Eau minerale 0,5 L",
+            "description": "Bouteille",
+            "price": 2.5
+          },
+          {
+            "name": "The a la menthe",
+            "description": "Verre",
+            "price": 4.0
+          },
+          {
+            "name": "Citronnade",
+            "description": "Citron, menthe",
+            "price": 6.0
+          },
+          {
+            "name": "Jus d'orange frais",
+            "description": "Verre",
+            "price": 7.0
+          }
+        ]
+      }
+    ],
+    "note": "Menu et prix inventes (donnees de test)."
+  },
+  {
+    "name": "Da Pietro",
+    "description": "Restaurant italien a Tunis - menu a completer",
+    "address": "Tunis",
+    "categories": [
+      {
+        "name": "Antipasti",
+        "dishes": [
+          {
+            "name": "Bruschetta pomodoro",
+            "description": "Pain grille, tomates fraiches, basilic, huile d'olive",
+            "price": 14.0
+          },
+          {
+            "name": "Carpaccio de boeuf",
+            "description": "Boeuf, roquette, parmesan, citron",
+            "price": 26.0
+          },
+          {
+            "name": "Burrata pugliese",
+            "description": "Burrata, tomates cerises, pesto de basilic",
+            "price": 24.0
+          },
+          {
+            "name": "Calamari fritti",
+            "description": "Calamars frits, sauce tartare",
+            "price": 22.0
+          }
+        ]
+      },
+      {
+        "name": "Pizzas",
+        "dishes": [
+          {
+            "name": "Margherita",
+            "description": "Tomate, mozzarella, basilic",
+            "price": 18.0
+          },
+          {
+            "name": "Diavola",
+            "description": "Tomate, mozzarella, salami piquant",
+            "price": 23.0
+          },
+          {
+            "name": "Quattro Formaggi",
+            "description": "Mozzarella, gorgonzola, parmesan, chevre",
+            "price": 26.0
+          },
+          {
+            "name": "Prosciutto e Funghi",
+            "description": "Jambon, champignons, mozzarella",
+            "price": 24.0
+          },
+          {
+            "name": "Tonno e Cipolla",
+            "description": "Thon, oignons rouges, olives",
+            "price": 23.0
+          },
+          {
+            "name": "Pizza Truffe",
+            "description": "Creme de truffe, mozzarella, champignons, roquette",
+            "price": 34.0
+          }
+        ]
+      },
+      {
+        "name": "Pates",
+        "dishes": [
+          {
+            "name": "Spaghetti Carbonara",
+            "description": "Guanciale, jaune d'oeuf, pecorino",
+            "price": 26.0
+          },
+          {
+            "name": "Penne all'Arrabbiata",
+            "description": "Sauce tomate pimentee, ail, persil",
+            "price": 21.0
+          },
+          {
+            "name": "Tagliatelle ai Funghi",
+            "description": "Champignons, creme, parmesan",
+            "price": 25.0
+          },
+          {
+            "name": "Lasagne della casa",
+            "description": "Boeuf, bechamel, parmesan",
+            "price": 27.0
+          },
+          {
+            "name": "Linguine ai Gamberi",
+            "description": "Crevettes, ail, tomates cerises",
+            "price": 34.0
+          }
+        ]
+      },
+      {
+        "name": "Plats",
+        "dishes": [
+          {
+            "name": "Escalope milanaise",
+            "description": "Escalope de veau panee, roquette, tomates",
+            "price": 36.0
+          },
+          {
+            "name": "Saltimbocca alla romana",
+            "description": "Veau, jambon cru, sauge, vin blanc",
+            "price": 38.0
+          },
+          {
+            "name": "Filet de loup grille",
+            "description": "Loup, legumes grilles, citron",
+            "price": 39.0
+          }
+        ]
+      },
+      {
+        "name": "Desserts",
+        "dishes": [
+          {
+            "name": "Tiramisu",
+            "description": "Mascarpone, cafe, cacao",
+            "price": 14.0
+          },
+          {
+            "name": "Panna cotta",
+            "description": "Coulis de fruits rouges",
+            "price": 12.0
+          },
+          {
+            "name": "Fondant au chocolat",
+            "description": "Coeur coulant, glace vanille",
+            "price": 15.0
+          }
+        ]
+      },
+      {
+        "name": "Boissons",
+        "dishes": [
+          {
+            "name": "Eau minerale 0,5 L",
+            "description": "Bouteille",
+            "price": 3.0
+          },
+          {
+            "name": "San Pellegrino 0,75 L",
+            "description": "Eau gazeuse",
+            "price": 8.0
+          },
+          {
+            "name": "Coca-Cola (33 cl)",
+            "description": "Canette",
+            "price": 4.5
+          },
+          {
+            "name": "Limonade maison",
+            "description": "Citron frais et menthe",
+            "price": 7.0
+          },
+          {
+            "name": "Espresso",
+            "description": "Cafe",
+            "price": 3.5
+          }
+        ]
+      }
+    ],
+    "note": "Menu et prix inventes (donnees de test)."
+  },
+  {
+    "name": "Taco and Co",
+    "description": "Tacos, bowls et snacks",
+    "address": "Tunis",
+    "categories": [
+      {
+        "name": "Combos",
+        "dishes": [
+          {
+            "name": "Tacos Poulet fume + Boisson",
+            "description": "1 galette, sauce fromagere, poulet fume, garnitures, frites et boisson",
+            "price": 22.0
+          },
+          {
+            "name": "Tacos XL + Boisson",
+            "description": "2 galettes, 2 viandes au choix, sauce fromagere, garnitures, frites et boisson",
+            "price": 22.9
+          },
+          {
+            "name": "Tacos XXL + Boisson",
+            "description": "2 galettes, 3 viandes au choix, sauce fromagere, garnitures, frites et boisson",
+            "price": 25.4
+          }
+        ]
+      },
+      {
+        "name": "Tacos",
+        "dishes": [
+          {
+            "name": "Tacos XXL",
+            "description": "2 galettes, 3 viandes au choix, sauce fromagere, garnitures et frites",
+            "price": 21.9
+          },
+          {
+            "name": "Tacos XL",
+            "description": "2 galettes, 2 viandes au choix, sauce fromagere, garnitures et frites",
+            "price": 19.5
+          },
+          {
+            "name": "Tacos M viande hachee",
+            "description": "1 galette, sauce fromagere, garnitures et frites",
+            "price": 14.9
+          },
+          {
+            "name": "Tacos M kebab",
+            "description": "1 galette, sauce fromagere, garnitures et frites",
+            "price": 14.9
+          },
+          {
+            "name": "Tacos M escalope pane",
+            "description": "1 galette, sauce fromagere, garnitures et frites",
+            "price": 14.9
+          },
+          {
+            "name": "Tacos M cordon bleu",
+            "description": "1 galette, sauce fromagere, garnitures et frites",
+            "price": 14.9
+          },
+          {
+            "name": "Tacos M escalope grille",
+            "description": "1 galette, sauce fromagere, garnitures et frites",
+            "price": 14.9
+          },
+          {
+            "name": "Tacos M nuggets",
+            "description": "1 galette, sauce fromagere, garnitures et frites",
+            "price": 14.9
+          },
+          {
+            "name": "Tacos M boulette de fromage",
+            "description": "1 galette, sauce fromagere, garnitures et frites",
+            "price": 14.9
+          }
+        ]
+      },
+      {
+        "name": "Tacos Blacky (pain cereale)",
+        "dishes": [
+          {
+            "name": "Tacos Blacky XXL",
+            "description": "2 galettes aux cereales, 3 viandes au choix, sauce fromagere, garnitures et frites",
+            "price": 21.9
+          },
+          {
+            "name": "Tacos Blacky XL",
+            "description": "2 galettes aux cereales, 2 viandes au choix, sauce fromagere, garnitures et frites",
+            "price": 20.9
+          },
+          {
+            "name": "Tacos Blacky M",
+            "description": "1 galette aux cereales, sauce fromagere, garnitures et frites",
+            "price": 15.9
+          }
+        ]
+      },
+      {
+        "name": "Tacos Signature",
+        "dishes": [
+          {
+            "name": "Taco Cheese Bomb",
+            "description": "Viande et sauces au choix, sauce fromagere, gruyere, cheddar et mozzarella fondus",
+            "price": 22.0
+          }
+        ]
+      },
+      {
+        "name": "Bowls",
+        "dishes": [
+          {
+            "name": "Composez votre Bowl",
+            "description": "Frites, sauce fromagere, mozzarella fondue, viande et sauces au choix",
+            "price": 19.9
+          },
+          {
+            "name": "Potatoes Bowl",
+            "description": "Bowl gourmand aux potatoes",
+            "price": 19.9
+          }
+        ]
+      },
+      {
+        "name": "Snacks",
+        "dishes": [
+          {
+            "name": "Mix Box",
+            "description": "4 poppers, 4 nuggets, 4 fingers",
+            "price": 14.9
+          },
+          {
+            "name": "Mix Box (mini)",
+            "description": "2 poppers, 2 nuggets, 2 fingers",
+            "price": 9.9
+          },
+          {
+            "name": "Cheese & Bacon Fries",
+            "description": "Frites au fromage et bacon",
+            "price": 10.5
+          },
+          {
+            "name": "Nuggets Box",
+            "description": "6 nuggets",
+            "price": 10.5
+          },
+          {
+            "name": "Fingers Box",
+            "description": "6 fingers",
+            "price": 10.5
+          },
+          {
+            "name": "Poppers Box",
+            "description": "6 boulettes de fromage",
+            "price": 10.5
+          },
+          {
+            "name": "Cheese Fries",
+            "description": "Frites, sauce fromagere et fromage",
+            "price": 7.5
+          },
+          {
+            "name": "French Fries",
+            "description": "Frites",
+            "price": 5.0
+          }
+        ]
+      },
+      {
+        "name": "Boissons",
+        "dishes": [
+          {
+            "name": "Boga Cidre (24 cl)",
+            "description": "Canette",
+            "price": 3.0
+          },
+          {
+            "name": "Boga Lim (24 cl)",
+            "description": "Canette",
+            "price": 3.0
+          },
+          {
+            "name": "Coca-Cola (24 cl)",
+            "description": "Canette",
+            "price": 3.0
+          },
+          {
+            "name": "Coca-Cola Zero (24 cl)",
+            "description": "Canette",
+            "price": 3.0
+          },
+          {
+            "name": "Fanta Orange (24 cl)",
+            "description": "Canette",
+            "price": 3.0
+          },
+          {
+            "name": "Eau minerale 0,5 L",
+            "description": "Petite bouteille",
+            "price": 2.0
+          }
+        ]
+      }
+    ]
+  }
+]
